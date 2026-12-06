@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator – Make a PDF Invoice or Quote in Your Browser | InvoiceSketch</title>
+<meta name="description" content="Free invoice and quote generator. Add your logo, line items and VAT, then download a clean PDF. No sign-up, no watermark, and nothing leaves your browser. Euro, sterling and dollar.">
+<meta name="keywords" content="free invoice generator, invoice template, quote generator, VAT invoice, freelance invoice, invoice pdf, invoice maker ireland, invoice maker uk">
+<meta property="og:title" content="InvoiceSketch – Free Invoice &amp; Quote Generator">
+<meta property="og:description" content="Make a professional PDF invoice or quote in a minute. Free, no sign-up, private.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2a44">
+<link rel="canonical" href="https://callumgbrown-png.github.io/invoicesketch/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a44'/%3E%3Cpath d='M9 6h11l4 4v16H9z' fill='%23fff'/%3E%3Cpath d='M12 14h8M12 18h8M12 22h5' stroke='%232f9e77' stroke-width='2'/%3E%3C/svg%3E">
+<!-- ADS: once approved for ads, paste the ad network's <script> tag here. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"InvoiceSketch","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Free invoice and quote generator that makes PDF invoices in the browser."}
+</script>
+<style>
+:root{--ink:#1f2a44;--ink2:#4a5572;--mute:#7a8399;--line:#dfe2ea;--bg:#f4f5f8;--card:#fff;--accent:#2f9e77;--warn:#c2410c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#2563eb}
+header.top{background:var(--ink);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.tagline{color:#c4cadb;font-size:14px;flex:1;min-width:220px}
+.kofi{background:#f5b400;color:var(--ink);font-weight:700;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+main.app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:22px;padding-top:20px;padding-bottom:24px;align-items:start}
+@media (max-width:1000px){main.app{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:18px 0 8px}
+.panel h2:first-child{margin-top:0}
+.field{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.field>span{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input,select,textarea{font:inherit;font-size:14px;color:var(--ink);background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:58px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.seg button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:#fff;color:var(--ink2);padding:7px 14px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.item{border:1px solid var(--line);border-radius:10px;padding:8px 10px 2px;margin-bottom:8px;background:#fcfcfd}
+.item .top{display:flex;gap:8px;align-items:flex-start}
+.item .top textarea{min-height:38px}
+.del{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:6px}
+.del:hover{color:var(--warn);background:#fdeee6}
+.item .nums{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:6px}
+.item .nums label{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.item .nums span{font-size:11.5px;color:var(--mute);font-weight:600}
+button.b{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.b:hover{border-color:var(--ink2)}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.check{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2);margin:6px 0}
+.check input{width:auto}
+.stage{position:sticky;top:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar .saved{font-size:12.5px;color:var(--mute)}
+/* ---- the document ---- */
+.sheet{background:#fff;box-shadow:0 2px 14px rgba(20,30,60,.1);border-radius:4px;width:100%;max-width:820px;aspect-ratio:210/297;margin:0 auto;padding:6.5% 7%;color:#1b2235;font-size:12.4px;line-height:1.45;overflow:hidden;display:flex;flex-direction:column}
+.d-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.d-title{font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--doc)}
+.d-logo img{max-height:70px;max-width:200px;object-fit:contain}
+.d-meta{margin-top:6px;color:#4b5468}
+.d-meta b{color:#1b2235}
+.d-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 20px}
+.d-parties h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--doc)}
+.d-parties p{margin:0;white-space:pre-line}
+table.d-items{width:100%;border-collapse:collapse}
+table.d-items th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--doc);text-align:right;padding:7px 8px;font-weight:700}
+table.d-items th:first-child{text-align:left;border-radius:4px 0 0 4px}
+table.d-items th:last-child{border-radius:0 4px 4px 0}
+table.d-items td{padding:8px;border-bottom:1px solid #e7e9ef;text-align:right;vertical-align:top}
+table.d-items td:first-child{text-align:left;white-space:pre-line}
+.d-totals{margin-left:auto;margin-top:14px;min-width:46%}
+.d-totals div{display:flex;justify-content:space-between;padding:4px 8px}
+.d-totals .grand{background:#f1f3f7;border-radius:6px;font-size:16px;font-weight:800;padding:9px 8px;margin-top:4px;color:var(--doc)}
+.d-notes{margin-top:24px;white-space:pre-line;color:#3e4759}
+.d-notes h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--doc)}
+.d-foot{margin-top:auto;padding-top:20px;font-size:10px;color:#9aa1b2;text-align:center}
+.learn{padding-bottom:30px}
+.learn .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;line-height:1.65}
+.learn h2{margin:0 0 8px;font-size:22px}
+.learn h3{margin:20px 0 6px;font-size:16px}
+.learn p{color:var(--ink2);max-width:80ch}
+footer{color:var(--mute);font-size:13px;padding:6px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ad-slot:empty{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  header.top,.panel,.toolbar,.learn,footer,.ad-slot{display:none !important}
+  main.app{display:block;padding:0;max-width:none}
+  .stage{position:static}
+  .sheet{box-shadow:none;border-radius:0;max-width:none;width:210mm;height:297mm;aspect-ratio:auto;padding:16mm 15mm;font-size:10.5pt}
+  .wrap{padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2b3a5e"/><path d="M9 6h11l4 4v16H9z" fill="#fff"/><path d="M12 14h8M12 18h8M12 22h5" stroke="#2f9e77" stroke-width="2"/></svg>InvoiceSketch</a>
+    <div class="tagline">Free invoices and quotes as PDFs. No sign-up, no watermark, nothing leaves your browser.</div>
+    <a class="kofi js-kofi" href="#" target="_blank" rel="noopener">☕ Support InvoiceSketch</a>
+  </div>
+</header>
+
+<main class="wrap app">
+  <aside class="panel" aria-label="Invoice details">
+    <div class="seg" role="tablist"><button id="tInv" class="on">Invoice</button><button id="tQuote">Quote</button></div>
+    <h2>Your business</h2>
+    <label class="field"><span>Business or trading name</span><input data-k="fromName"></label>
+    <label class="field"><span>Address, email, phone</span><textarea data-k="fromAddr"></textarea></label>
+    <div class="row2">
+      <label class="field"><span>VAT / tax number (optional)</span><input data-k="vatNo"></label>
+      <label class="field"><span>Logo (optional)</span><input type="file" id="logo" accept="image/*"></label>
+    </div>
+    <h2>Bill to</h2>
+    <label class="field"><span>Client name</span><input data-k="toName"></label>
+    <label class="field"><span>Client address</span><textarea data-k="toAddr"></textarea></label>
+    <h2>Details</h2>
+    <div class="row3">
+      <label class="field"><span id="numLabel">Invoice no.</span><input data-k="number"></label>
+      <label class="field"><span>Date</span><input type="date" data-k="date"></label>
+      <label class="field"><span id="dueLabel">Due date</span><input type="date" data-k="due"></label>
+    </div>
+    <div class="row3">
+      <label class="field"><span>Currency</span><select data-k="cur"><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="USD">$ Dollar</option><option value="CAD">C$ Canadian</option><option value="AUD">A$ Australian</option></select></label>
+      <label class="field"><span>Default VAT %</span><input type="number" step="any" min="0" data-k="vat"></label>
+      <label class="field"><span>Colour</span><input type="color" data-k="color" style="padding:2px;height:37px"></label>
+    </div>
+    <h2>Items</h2>
+    <div id="items"></div>
+    <button class="b" id="addItem">+ Add item</button>
+    <div class="row2" style="margin-top:12px">
+      <label class="field"><span>Discount (%)</span><input type="number" step="any" min="0" data-k="disc"></label>
+      <label class="field"><span>Amount already paid</span><input type="number" step="any" min="0" data-k="paid"></label>
+    </div>
+    <h2>Notes &amp; payment details</h2>
+    <label class="field"><span>Shown at the bottom (bank details, terms, thanks)</span><textarea data-k="notes" style="min-height:80px"></textarea></label>
+    <label class="check"><input type="checkbox" data-k="credit"> Show a small “Made with InvoiceSketch” line (helps keep it free)</label>
+  </aside>
+
+  <section class="stage">
+    <div class="toolbar">
+      <button class="b primary" id="pdf">⬇ Download PDF</button>
+      <button class="b" id="newDoc">New invoice</button>
+      <button class="b" id="clear">Clear everything</button>
+      <span class="saved" id="saved"></span>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <p class="hint" style="text-align:center;margin-top:10px">“Download PDF” opens your browser's print window. Choose <b>Save as PDF</b> as the printer.</p>
+    <div class="ad-slot"></div>
+  </section>
+</main>
+
+<section class="wrap learn">
+  <div class="card">
+    <h2>How to write an invoice</h2>
+    <p>A good invoice tells your client exactly what they owe, by when and how to pay. InvoiceSketch lays it out for you: fill in the left, check the preview and download a PDF to email or print.</p>
+    <h3>What an invoice should include</h3>
+    <p>Your name or business name and contact details, the client's name and address, a unique invoice number, the invoice date, a description of each item or service with quantity and price, the total, the due date and how to pay (for example your IBAN or sort code and account number). If you are registered for VAT, show your VAT number, the VAT rate and the VAT amount for each rate.</p>
+    <h3>Invoice numbers</h3>
+    <p>Use a sequence that never repeats, such as INV-0001, INV-0002. “New invoice” keeps your business details and moves on to the next number for you.</p>
+    <h3>Quotes</h3>
+    <p>Switch to <b>Quote</b> to send a price before the work starts. The due date becomes a “valid until” date.</p>
+    <h3>Is my data private?</h3>
+    <p>Yes. Everything stays in your own browser, saved on this device so it is there next time. Nothing is uploaded, and there is no account.</p>
+    <p style="font-size:13px;color:var(--mute)">InvoiceSketch is a document tool, not tax advice. Check the invoicing rules for your country, especially for VAT.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>InvoiceSketch · free, private, no sign-up</span><span>Also by the same maker: <a href="https://callumgbrown-png.github.io/beamsketch/">BeamSketch</a> · <a href="https://callumgbrown-png.github.io/fulcrum/">Fulcrum, a daily puzzle</a> · <a class="js-kofi" href="#" target="_blank" rel="noopener">☕ Support</a></span></div></footer>
+
+<script>
+/* Settings: put your Ko-fi page here to show the Support buttons. */
+const CONFIG = { kofiUrl: 'https://ko-fi.com/YOUR_KOFI_NAME' };
+
+const $ = function(s){ return document.querySelector(s); };
+const SYM = {EUR: '€', GBP: '£', USD: '$', CAD: 'C$', AUD: 'A$'};
+const KEY = 'invoicesketch.v1';
+const today = function(off){ const d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.toISOString().slice(0, 10); };
+function fresh(){
+  return {type: 'invoice', fromName: '', fromAddr: '', vatNo: '', logo: '', toName: '', toAddr: '', number: 'INV-0001',
+    date: today(), due: today(14), cur: 'EUR', vat: 23, color: '#1f2a44', disc: '', paid: '', credit: true,
+    notes: 'Payment by bank transfer within 14 days.\nIBAN: \nThank you for your business.',
+    items: [{d: '', q: 1, p: '', v: ''}]};
+}
+const SAMPLE = {fromName: 'Your Business Name', fromAddr: '1 Main Street\nDublin\nhello@example.com', toName: 'Client Name', toAddr: 'Client address',
+  items: [{d: 'Website design (example line, replace me)', q: 1, p: 450, v: ''}, {d: 'Hosting setup', q: 2, p: 35, v: ''}]};
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+let isSample = !S;
+if (!S){ S = fresh(); Object.assign(S, JSON.parse(JSON.stringify(SAMPLE))); }
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); $('#saved').textContent = 'Saved on this device ✓'; } catch (e) { $('#saved').textContent = ''; } }
+function money(v){ const s = SYM[S.cur] || ''; const n = (Math.round((v + Number.EPSILON)*100)/100).toLocaleString('en-IE', {minimumFractionDigits: 2, maximumFractionDigits: 2}); return (v < 0 ? '−' : '') + s + n.replace('-', ''); }
+function num(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function fmtDate(d){ if (!d) return ''; const x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-IE', {day: 'numeric', month: 'long', year: 'numeric'}); }
+
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    const k = el.dataset.k;
+    if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k] == null ? '' : S[k];
+    el.oninput = el.onchange = function(){ S[k] = el.type === 'checkbox' ? el.checked : el.value; touch(); };
+  });
+  $('#tInv').classList.toggle('on', S.type === 'invoice'); $('#tQuote').classList.toggle('on', S.type === 'quote');
+  $('#numLabel').textContent = S.type === 'quote' ? 'Quote no.' : 'Invoice no.';
+  $('#dueLabel').textContent = S.type === 'quote' ? 'Valid until' : 'Due date';
+  $('#newDoc').textContent = S.type === 'quote' ? 'New quote' : 'New invoice';
+  items();
+}
+function items(){
+  const box = $('#items'); box.innerHTML = '';
+  S.items.forEach(function(it, i){
+    const d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<div class="top"><textarea placeholder="Description">' + esc(it.d) + '</textarea><button class="del" title="Remove">×</button></div>' +
+      '<div class="nums"><label><span>Qty</span><input type="number" step="any" value="' + esc(it.q) + '"></label>' +
+      '<label><span>Unit price</span><input type="number" step="any" value="' + esc(it.p) + '"></label>' +
+      '<label><span>VAT % (blank = default)</span><input type="number" step="any" min="0" value="' + esc(it.v) + '"></label></div>';
+    const [ta] = d.querySelectorAll('textarea'), ins = d.querySelectorAll('input');
+    ta.oninput = function(){ it.d = ta.value; touch(); };
+    ins[0].oninput = function(){ it.q = ins[0].value; touch(); };
+    ins[1].oninput = function(){ it.p = ins[1].value; touch(); };
+    ins[2].oninput = function(){ it.v = ins[2].value; touch(); };
+    d.querySelector('.del').onclick = function(){ S.items.splice(i, 1); if (!S.items.length) S.items.push({d: '', q: 1, p: '', v: ''}); items(); touch(); };
+    box.appendChild(d);
+  });
+}
+function totals(){
+  const dr = num(S.disc)/100, byRate = {};
+  let sub = 0;
+  S.items.forEach(function(it){
+    const line = num(it.q)*num(it.p); sub += line;
+    const r = it.v === '' || it.v == null ? num(S.vat) : num(it.v);
+    byRate[r] = (byRate[r] || 0) + line*(1 - dr);
+  });
+  const disc = sub*dr; let vat = 0; const vats = [];
+  Object.keys(byRate).sort(function(a, b){ return a - b; }).forEach(function(r){ const v = byRate[r]*Number(r)/100; if (Number(r) > 0){ vats.push([r, byRate[r], v]); vat += v; } });
+  const total = sub - disc + vat, paid = num(S.paid);
+  return {sub: sub, disc: disc, vats: vats, vat: vat, total: total, paid: paid, due: total - paid};
+}
+function render(){
+  const t = totals(), q = S.type === 'quote', anyVat = t.vats.length > 0;
+  document.documentElement.style.setProperty('--doc', S.color || '#1f2a44');
+  let h = '<div class="d-head"><div><div class="d-title">' + (q ? 'QUOTE' : 'INVOICE') + '</div><div class="d-meta">' +
+    '<div>' + (q ? 'Quote' : 'Invoice') + ' no. <b>' + esc(S.number) + '</b></div>' +
+    (S.date ? '<div>Date: <b>' + fmtDate(S.date) + '</b></div>' : '') +
+    (S.due ? '<div>' + (q ? 'Valid until' : 'Due') + ': <b>' + fmtDate(S.due) + '</b></div>' : '') + '</div></div>' +
+    '<div class="d-logo" style="text-align:right">' + (S.logo ? '<img src="' + S.logo + '" alt="">' : '') + '</div></div>';
+  h += '<div class="d-parties"><div><h4>From</h4><p><b>' + esc(S.fromName) + '</b>\n' + esc(S.fromAddr) + (S.vatNo ? '\nVAT no. ' + esc(S.vatNo) : '') + '</p></div>' +
+       '<div><h4>' + (q ? 'Prepared for' : 'Bill to') + '</h4><p><b>' + esc(S.toName) + '</b>\n' + esc(S.toAddr) + '</p></div></div>';
+  h += '<table class="d-items"><tr><th>Description</th><th>Qty</th><th>Unit price</th>' + (anyVat ? '<th>VAT</th>' : '') + '<th>Amount</th></tr>';
+  S.items.forEach(function(it){
+    if (!it.d && !num(it.p)) return;
+    const r = it.v === '' || it.v == null ? num(S.vat) : num(it.v);
+    h += '<tr><td>' + esc(it.d) + '</td><td>' + esc(it.q) + '</td><td>' + money(num(it.p)) + '</td>' + (anyVat ? '<td>' + r + '%</td>' : '') + '<td>' + money(num(it.q)*num(it.p)) + '</td></tr>';
+  });
+  h += '</table><div class="d-totals"><div><span>Subtotal</span><span>' + money(t.sub) + '</span></div>';
+  if (t.disc) h += '<div><span>Discount (' + num(S.disc) + '%)</span><span>−' + money(t.disc) + '</span></div>';
+  t.vats.forEach(function(v){ h += '<div><span>VAT ' + v[0] + '% on ' + money(v[1]) + '</span><span>' + money(v[2]) + '</span></div>'; });
+  h += '<div class="grand"><span>Total</span><span>' + money(t.total) + '</span></div>';
+  if (t.paid) h += '<div><span>Paid</span><span>−' + money(t.paid) + '</span></div><div class="grand"><span>Balance due</span><span>' + money(t.due) + '</span></div>';
+  h += '</div>';
+  if (S.notes) h += '<div class="d-notes"><h4>' + (q ? 'Notes' : 'Payment details') + '</h4>' + esc(S.notes) + '</div>';
+  h += '<div class="d-foot">' + (S.credit ? 'Made with InvoiceSketch · callumgbrown-png.github.io/invoicesketch' : '') + '</div>';
+  $('#sheet').innerHTML = h;
+  document.title = (q ? 'Quote ' : 'Invoice ') + (S.number || '') + (S.toName ? ' – ' + S.toName : '') + ' | InvoiceSketch';
+}
+let tmr;
+function touch(){ render(); if (isSample){ isSample = false; } clearTimeout(tmr); tmr = setTimeout(save, 300); }
+
+$('#tInv').onclick = function(){ S.type = 'invoice'; if (/^QUO-/.test(S.number)) S.number = S.number.replace(/^QUO-/, 'INV-'); bind(); touch(); };
+$('#tQuote').onclick = function(){ S.type = 'quote'; if (/^INV-/.test(S.number)) S.number = S.number.replace(/^INV-/, 'QUO-'); bind(); touch(); };
+$('#addItem').onclick = function(){ S.items.push({d: '', q: 1, p: '', v: ''}); items(); touch(); const t = document.querySelectorAll('#items textarea'); t[t.length - 1].focus(); };
+$('#pdf').onclick = function(){ save(); window.print(); };
+$('#newDoc').onclick = function(){
+  const m = String(S.number).match(/^(.*?)(\d+)(\D*)$/);
+  S.number = m ? m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0') + m[3] : S.number + '-2';
+  S.toName = ''; S.toAddr = ''; S.items = [{d: '', q: 1, p: '', v: ''}]; S.date = today(); S.due = today(S.type === 'quote' ? 30 : 14); S.paid = ''; S.disc = '';
+  bind(); touch();
+};
+$('#clear').onclick = function(){ const keepCredit = true; S = fresh(); S.credit = keepCredit; try { localStorage.removeItem(KEY); } catch (e) {} bind(); render(); $('#saved').textContent = 'Cleared'; };
+$('#logo').onchange = function(){
+  const f = this.files && this.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = function(){
+    const img = new Image();
+    img.onload = function(){ const c = document.createElement('canvas'), sc = Math.min(1, 400/img.width, 160/img.height);
+      c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      S.logo = c.toDataURL('image/png'); touch(); };
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+};
+(function(){ const ready = CONFIG.kofiUrl.indexOf('YOUR_KOFI_NAME') < 0; document.querySelectorAll('.js-kofi').forEach(function(a){ a.href = CONFIG.kofiUrl; if (!ready) a.style.display = 'none'; }); })();
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') save(); });
+bind(); render();
+</script>
+</body>
+</html>
